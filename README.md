@@ -50,4 +50,4 @@ When the model showed uncertainty for 83% of predictions, I designed an A/B test
 
 ---
 
-**Built by Aamile | Data Impact Club | Fall 2024**
+**Built by Aamile | Data Impact Club | 2025**
