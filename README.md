@@ -1,53 +1,128 @@
-# Music Recommendation System for Focus & Productivity
+# 🎵 MBTI-Based Study Music Recommendation System
 
-*Personalized study music recommendations using machine learning to optimize learning environments*
+A data science project analyzing the relationship between MBTI personality types and study music preferences, using both statistical analysis and machine learning approaches.
 
-**Project Context:** Built as founder of Data Impact Club to address how music affects focus differently for neurodivergent and neurotypical students.
+## 📊 Project Overview
 
-## Problem Statement
+This project investigates whether MBTI personality dimensions can predict students' study music preferences. Using survey data from 157 De Anza College students, we applied:
 
-During study sessions with my ADHD housemate, I noticed music affected our concentration completely differently—what helped him focus distracted me entirely. This sparked a question: could we predict which music types optimize focus for different individuals?
+1. **Chi-Square Statistical Analysis** - Testing independence between MBTI dimensions and music preferences
+2. **Machine Learning (Random Forest)** - Building a predictive recommendation model
 
-## Approach
+### Key Finding
 
-### Data Collection (157 student responses)
-- Scaled outreach across UC campuses and community colleges
-- Incentivized participation with personalized Spotify previews
-- Collected behavioral patterns, music preferences, and self-reported focus effectiveness
+**MBTI alone does NOT significantly predict music preferences** (all p-values > 0.05). However, a combination of factors including study habits, session length, and challenge severity achieves ~27% prediction accuracy—better than random chance (20% for 5 categories).
 
-### Statistical Analysis
-- **Chi-square test:** Examined relationships between personality types and music preferences
-- **Feature importance analysis:** Behavioral patterns predicted 2.5× better than personality type—habits matter more than innate traits
+## 🗂️ Project Structure
 
-### Machine Learning Model
-- **Model:** Random Forest Classifier across 5 music categories
-- **Accuracy:** 43.5% (2.2× random baseline of 20%)
-- **Validation:** Train-test splits to prevent overfitting
+```
+├── src/                          # Source code
+│   ├── chi_square_analysis.py    # Statistical independence testing
+│   ├── ml_step1_data_preparation.py
+│   ├── ml_step2_model_training.py
+│   ├── ml_step3_recommendation_system.py
+│   └── ml_step4_spotify_integration.py
+├── data/                         # Dataset files
+│   ├── survey_responses.csv      # Raw survey data (157 responses)
+│   ├── ml_ready_data.csv         # Processed features
+│   └── student_recommendations_157.csv
+├── models/                       # Trained models
+│   ├── music_recommendation_model.pkl
+│   └── feature_names.pkl
+└── visualizations/               # Output charts
+    ├── confusion_matrix.png
+    └── model_performance.png
+```
 
-### Key Insight: The A/B Test
-When the model showed uncertainty for 83% of predictions, I designed an A/B test:
-- Students heard two playlists: their stated preference vs. model's prediction (unlabeled)
-- **Result:** 67% preferred the model's choice over their own stated preference
-- **Implication:** Self-reported preferences aren't ground truth—behavioral data reveals what actually works
+## 📈 Results Summary
 
-## Technical Implementation
+### Chi-Square Analysis Results
 
-**Libraries:** scikit-learn, pandas, numpy, matplotlib, scipy  
-**Methods:** Random Forest, Chi-square test, train-test split validation, feature importance analysis  
-**Integration:** Spotify API for playlist curation based on predictions
+| MBTI Dimension | χ² Statistic | p-value | Significant? |
+|----------------|--------------|---------|--------------|
+| I/E (Introversion/Extraversion) | 1.54 | 0.8198 | ✗ No |
+| N/S (Intuition/Sensing) | 5.27 | 0.2609 | ✗ No |
+| T/F (Thinking/Feeling) | 8.13 | 0.4211 | ✗ No |
+| J/P (Judging/Perceiving) | 0.77 | 0.9430 | ✗ No |
 
-## Results & Impact
+**Conclusion:** No statistically significant relationship between any MBTI dimension and music preference.
 
-- **78% of participants** requested extended playlists after testing
-- **Student feedback:** *"Finally got through a study session without distractions. This actually works—thank you."*
-- Demonstrated that ML can personalize learning environments beyond one-size-fits-all approaches
+### Machine Learning Model Performance
 
-## What I Learned
+- **Random Forest Accuracy:** 27% (cross-validation)
+- **Baseline (random guess):** 20%
 
-- **Data collection ≠ posting surveys:** Required strategic outreach, incentives, and persistence
-- **Model accuracy isn't everything:** A 43.5% model that users prefer 67% of the time is more valuable than a 90% model nobody trusts
-- **Real impact requires domain expertise:** Statistical predictions needed music theory knowledge (BPM, valence, energy) to become actual playlists
+#### Top Feature Importances:
+1. Study Time of Day (16.0%)
+2. Music Usage Frequency (15.9%)
+3. Study Session Length (14.7%)
+4. Challenge Severity (13.0%)
+5. Intuition/Sensing (9.1%)
+
+## 🎧 Music Categories
+
+1. **Calm & Steady** - Lofi, ambient, instrumental piano/guitar
+2. **Classical** - Mozart, strings, soft jazz
+3. **Focus Beats** - Steady electronic, low-tempo EDM
+4. **Nature Sounds** - Rain, ocean waves, forest ambience
+5. **Open to Any** - Flexible preferences
+
+## 🛠️ Technologies Used
+
+- Python 3.x
+- pandas, numpy
+- scikit-learn (Random Forest, Decision Tree)
+- scipy (Chi-square tests)
+- matplotlib, seaborn
+
+## 🚀 Getting Started
+
+### Prerequisites
+```bash
+pip install pandas numpy scikit-learn scipy matplotlib seaborn
+```
+
+### Running the Analysis
+
+1. **Chi-Square Analysis:**
+```bash
+python src/chi_square_analysis.py
+```
+
+2. **ML Pipeline:**
+```bash
+python src/ml_step1_data_preparation.py
+python src/ml_step2_model_training.py
+python src/ml_step3_recommendation_system.py
+```
+
+## 📝 Methodology
+
+### Data Collection
+- Survey distributed to De Anza College students
+- 157 valid responses collected
+- Features: MBTI type, study habits, music preferences, focus challenges
+
+### Feature Engineering
+- MBTI dimensions encoded as binary variables
+- Study challenges categorized and severity-scored
+- Study time converted to categorical codes
+- Session length normalized to hours
+
+### Model Selection
+Random Forest was chosen for:
+- Handling mixed feature types
+- Providing feature importance rankings
+- Robustness to overfitting with proper hyperparameters
+
+## 👤 Author
+
+**Aamile** - Data Impact Club, De Anza College
+
+## 📄 License
+
+This project is for educational purposes as part of Data Impact Club initiatives.
 
 ---
 
-**Built by Aamile | Data Impact Club | 2025**
+*This project demonstrates that while personality type alone doesn't determine music preferences, a holistic view of study habits and preferences can provide meaningful recommendations.*
